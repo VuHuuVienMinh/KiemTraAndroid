@@ -1,4 +1,4 @@
 package com.example.kiemtraandroid;
 
-public class MorgageActivity {
+public class MortgageActivity {
 }
