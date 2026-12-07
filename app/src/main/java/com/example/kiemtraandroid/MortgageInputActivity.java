@@ -9,6 +9,7 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.kiemtraandroid.model.Mortgage;
@@ -41,12 +42,24 @@ public class MortgageInputActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_mortgage_input);
+        ScreenInsets.apply(findViewById(R.id.mainMortgageInput));
         setTitle("Nhập thông tin Mortgage");
 
         bindViews();
         setupListeners();
-        populateExistingData();
+        if (savedInstanceState == null) {
+            populateExistingData();
+        }
+    }
+
+    @Override
+    protected void onRestoreInstanceState(Bundle savedInstanceState) {
+        super.onRestoreInstanceState(savedInstanceState);
+        if (etCustomYears != null && rbCustomYears != null) {
+            etCustomYears.setEnabled(rbCustomYears.isChecked());
+        }
     }
 
     private void bindViews() {
@@ -139,7 +152,7 @@ public class MortgageInputActivity extends AppCompatActivity {
         }
         double principal;
         try {
-            principal = Double.parseDouble(principalStr);
+            principal = Double.parseDouble(principalStr.replace(',', '.'));
             if (!Mortgage.isValidPrincipal(principal)) {
                 showError(etPrincipal, "Số tiền vay P phải là số thực hữu hạn > 0.");
                 return;
@@ -157,7 +170,7 @@ public class MortgageInputActivity extends AppCompatActivity {
         }
         double annualRate;
         try {
-            annualRate = Double.parseDouble(rateStr);
+            annualRate = Double.parseDouble(rateStr.replace(',', '.'));
             if (!Mortgage.isValidInterestRate(annualRate)) {
                 showError(etInterestRate, "Lãi suất hằng năm a phải là số thực từ 0 đến 100%.");
                 return;
