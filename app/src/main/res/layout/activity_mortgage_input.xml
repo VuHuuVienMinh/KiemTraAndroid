@@ -26,7 +26,7 @@
             android:layout_marginTop="4dp"
             android:layout_marginBottom="16dp"
             android:text="Nhập số tiền vay, lãi suất năm (hỗ trợ 0%) và chọn kỳ hạn (10, 15, 30 hoặc tùy chọn khác 1-50 năm)"
-            android:textColor="#666666"
+            android:textColor="?android:attr/textColorPrimary"
             android:textSize="14sp" />
 
         <!-- Lỗi hiển thị -->
@@ -46,7 +46,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Số tiền vay ($):"
-            android:textColor="#000000"
+            android:textColor="?android:attr/textColorPrimary"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -57,7 +57,8 @@
             android:layout_marginTop="4dp"
             android:layout_marginBottom="16dp"
             android:hint="Ví dụ: 100000"
-            android:inputType="numberDecimal"
+            android:inputType="numberDecimal|numberSigned"
+            android:digits="0123456789.,-+"
             android:minHeight="48dp" />
 
         <!-- Lãi suất hằng năm a (%) -->
@@ -65,7 +66,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Lãi suất hằng năm (%):"
-            android:textColor="#000000"
+            android:textColor="?android:attr/textColorPrimary"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -73,7 +74,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="(Nhập 0 cho trường hợp ưu đãi 0% lãi suất)"
-            android:textColor="#777777"
+            android:textColor="?android:attr/textColorPrimary"
             android:textSize="12sp" />
 
         <EditText
@@ -83,7 +84,8 @@
             android:layout_marginTop="4dp"
             android:layout_marginBottom="16dp"
             android:hint="Ví dụ: 3.5 hoặc 0"
-            android:inputType="numberDecimal"
+            android:inputType="numberDecimal|numberSigned"
+            android:digits="0123456789.,-+"
             android:minHeight="48dp" />
 
         <!-- Kỳ hạn vay -->
@@ -91,7 +93,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Kỳ hạn vay (Năm):"
-            android:textColor="#000000"
+            android:textColor="?android:attr/textColorPrimary"
             android:textSize="14sp"
             android:textStyle="bold" />
 
@@ -136,7 +138,8 @@
             android:layout_marginBottom="16dp"
             android:enabled="false"
             android:hint="Nhập số năm nguyên (1 - 50)"
-            android:inputType="number"
+            android:inputType="numberDecimal|numberSigned"
+            android:digits="0123456789.,-+"
             android:minHeight="48dp" />
 
         <!-- Nút hành động -->

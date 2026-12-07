@@ -39,7 +39,9 @@ public class CaroBoardView extends GridLayout {
         setRowCount(CaroGame.BOARD_SIZE);
 
         buttons = new Button[CaroGame.BOARD_SIZE][CaroGame.BOARD_SIZE];
-        int cellSize = (int) (context.getResources().getDisplayMetrics().density * 36);
+        float density = context.getResources().getDisplayMetrics().density;
+        int cellSize = Math.round(density * 36);
+        int margin = Math.max(1, Math.round(density));
 
         for (int i = 0; i < CaroGame.BOARD_SIZE; i++) {
             for (int j = 0; j < CaroGame.BOARD_SIZE; j++) {
@@ -52,8 +54,12 @@ public class CaroBoardView extends GridLayout {
                 );
                 params.width = cellSize;
                 params.height = cellSize;
-                params.setMargins(2, 2, 2, 2);
+                params.setMargins(margin, margin, margin, margin);
                 button.setLayoutParams(params);
+                button.setMinWidth(0);
+                button.setMinHeight(0);
+                button.setMinimumWidth(0);
+                button.setMinimumHeight(0);
                 button.setTextSize(14);
                 button.setTypeface(null, Typeface.BOLD);
                 button.setPadding(0, 0, 0, 0);

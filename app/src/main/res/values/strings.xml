@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">KiemTraAndroid</string>
+    <string name="app_name">MultiToolsApp</string>
     <string name="caro_title">CỜ CARO 10x10</string>
     <string name="caro_status_turn_x">Lượt chơi: X</string>
     <string name="caro_new_game">Ván mới</string>
@@ -18,7 +18,7 @@
     <string name="tip_default_zero">0</string>
     <string name="tip_default_tip">10</string>
     <string name="tip_default_people">1</string>
-    <string name="tip_default_money">0.00</string>
+    <string name="tip_default_money">0,00</string>
     <string name="tip_placeholder_invalid">---</string>
     <string name="tip_result_discount">Tiền giảm giá (G):</string>
     <string name="tip_result_subtotal">Tiền sau giảm giá (S):</string>
@@ -39,4 +39,5 @@
     <string name="tip_error_people_empty">Vui lòng nhập số người k.</string>
     <string name="tip_error_people_range">Số người k phải là số nguyên từ 1 đến 20.</string>
     <string name="tip_error_people_invalid">Số người k phải là số nguyên (1 - 20).</string>
+    <string name="tip_error_overflow">Giá trị quá lớn để tính toán.</string>
 </resources>

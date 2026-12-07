@@ -35,15 +35,16 @@
 
     <!-- Container chứa bàn cờ 100 ô (10x10) -->
     <ScrollView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
         android:fillViewport="true">
 
         <HorizontalScrollView
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center">
+            android:layout_gravity="center"
+            android:fillViewport="true">
 
             <com.example.kiemtraandroid.view.CaroBoardView
                 android:id="@+id/caroBoardView"

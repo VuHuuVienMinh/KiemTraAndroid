@@ -7,9 +7,7 @@ import android.widget.TextView;
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import java.util.ArrayList;
 
 import com.example.kiemtraandroid.model.CaroGame;
 import com.example.kiemtraandroid.view.CaroBoardView;
@@ -20,6 +18,8 @@ public class CaroActivity extends AppCompatActivity {
     private CaroBoardView caroBoardView;
     private TextView tvStatus;
     private Button btnNewGame;
+    private final ArrayList<Integer> moves = new ArrayList<>();
+    private AlertDialog resultDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,11 +27,7 @@ public class CaroActivity extends AppCompatActivity {
         EdgeToEdge.enable(this);
         setContentView(R.layout.activity_caro);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.mainCaro), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        ScreenInsets.apply(findViewById(R.id.mainCaro));
 
         caroGame = new CaroGame();
         caroBoardView = findViewById(R.id.caroBoardView);
@@ -51,7 +47,32 @@ public class CaroActivity extends AppCompatActivity {
             btnBack.setOnClickListener(v -> finish());
         }
 
+        if (savedInstanceState != null) {
+            ArrayList<Integer> saved = savedInstanceState.getIntegerArrayList("caro_moves");
+            if (saved != null) {
+                for (int move : saved) {
+                    if (caroGame.makeMove(move / CaroGame.BOARD_SIZE, move % CaroGame.BOARD_SIZE)) {
+                        moves.add(move);
+                    }
+                }
+            }
+        }
         updateUI();
+        if (savedInstanceState != null && caroGame.isGameOver()
+                && savedInstanceState.getBoolean("caro_dialog")) showGameOverDialog();
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        outState.putIntegerArrayList("caro_moves", new ArrayList<>(moves));
+        outState.putBoolean("caro_dialog", resultDialog != null && resultDialog.isShowing());
+        super.onSaveInstanceState(outState);
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (resultDialog != null) resultDialog.dismiss();
+        super.onDestroy();
     }
 
     private void handleMove(int row, int col) {
@@ -61,6 +82,7 @@ public class CaroActivity extends AppCompatActivity {
 
         boolean moved = caroGame.makeMove(row, col);
         if (moved) {
+            moves.add(row * CaroGame.BOARD_SIZE + col);
             updateUI();
             if (caroGame.isGameOver()) {
                 caroBoardView.setBoardEnabled(false);
@@ -72,6 +94,7 @@ public class CaroActivity extends AppCompatActivity {
     private void updateUI() {
         if (caroBoardView != null) {
             caroBoardView.updateView(caroGame);
+            caroBoardView.setBoardEnabled(!caroGame.isGameOver());
         }
 
         if (tvStatus != null) {
@@ -93,6 +116,7 @@ public class CaroActivity extends AppCompatActivity {
 
     private void resetGame() {
         caroGame.resetGame();
+        moves.clear();
         if (caroBoardView != null) {
             caroBoardView.setBoardEnabled(true);
         }
@@ -110,7 +134,7 @@ public class CaroActivity extends AppCompatActivity {
             message = "Ván đấu kết thúc với kết quả HÒA!";
         }
 
-        new AlertDialog.Builder(this)
+        resultDialog = new AlertDialog.Builder(this)
                 .setTitle("Kết quả ván đấu")
                 .setMessage(message)
                 .setPositiveButton("Ván mới", (dialog, which) -> resetGame())

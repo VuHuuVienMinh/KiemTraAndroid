@@ -18,11 +18,11 @@ public class MortgageStorage {
      * Lưu thông tin khoản vay hợp lệ gần nhất vào SharedPreferences.
      */
     public static void saveMortgage(Context context, Mortgage mortgage) {
-        if (context == null || mortgage == null) return;
+        if (context == null || mortgage == null || !mortgage.isValid()) return;
         SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         SharedPreferences.Editor editor = prefs.edit();
-        editor.putFloat(KEY_PRINCIPAL, (float) mortgage.getPrincipal());
-        editor.putFloat(KEY_INTEREST_RATE, (float) mortgage.getAnnualInterestRate());
+        editor.putString(KEY_PRINCIPAL, Double.toString(mortgage.getPrincipal()));
+        editor.putString(KEY_INTEREST_RATE, Double.toString(mortgage.getAnnualInterestRate()));
         editor.putInt(KEY_YEARS, mortgage.getYears());
         editor.apply();
     }
@@ -35,12 +35,24 @@ public class MortgageStorage {
         Mortgage mortgage = new Mortgage();
         if (context == null) return mortgage;
         SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-        if (prefs.contains(KEY_PRINCIPAL)) {
-            mortgage.setPrincipal(prefs.getFloat(KEY_PRINCIPAL, 100000.0f));
-            mortgage.setAnnualInterestRate(prefs.getFloat(KEY_INTEREST_RATE, 3.5f));
-            mortgage.setYears(prefs.getInt(KEY_YEARS, 30));
+        try {
+            // Read legacy float values as well as the new lossless double strings.
+            java.util.Map<String, ?> values = prefs.getAll();
+            double principal = readDouble(values.get(KEY_PRINCIPAL), 100000.0);
+            double rate = readDouble(values.get(KEY_INTEREST_RATE), 3.5);
+            int years = prefs.getInt(KEY_YEARS, 30);
+            if (Mortgage.validateInputs(principal, rate, years)) {
+                return new Mortgage(principal, rate, years);
+            }
+        } catch (IllegalArgumentException | ClassCastException ignored) {
+            // Corrupt or incompatible preferences: use safe defaults.
         }
         return mortgage;
+    }
+
+    private static double readDouble(Object value, double fallback) {
+        if (value == null) return fallback;
+        return Double.parseDouble(value.toString());
     }
 
     /**

@@ -9,6 +9,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.activity.EdgeToEdge;
 
 import com.example.kiemtraandroid.model.TipCalculator;
 
@@ -29,22 +30,26 @@ public class TipActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_tip);
+        ScreenInsets.apply(findViewById(R.id.tipRoot));
         setTitle(R.string.tip_activity_title);
 
         calculator = new TipCalculator();
 
         // Định dạng 2 chữ số thập phân (dấu phân cách nghìn và 2 số lẻ)
-        DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.US);
+        DecimalFormatSymbols symbols = new DecimalFormatSymbols(new Locale("vi", "VN"));
         moneyFormat = new DecimalFormat("#,##0.00", symbols);
 
         bindViews();
         setupListeners();
-        if (savedInstanceState == null) {
-            resetForm();
-        } else {
-            recalculateAndRender();
-        }
+        resetForm();
+    }
+
+    @Override
+    protected void onRestoreInstanceState(Bundle state) {
+        super.onRestoreInstanceState(state);
+        recalculateAndRender();
     }
 
     private void bindViews() {
@@ -126,7 +131,7 @@ public class TipActivity extends AppCompatActivity {
         }
         double bill;
         try {
-            bill = Double.parseDouble(billStr);
+            bill = Double.parseDouble(billStr.replace(',', '.'));
             if (!TipCalculator.isValidBill(bill)) {
                 showInvalidState(etBill, getString(R.string.tip_error_bill_range));
                 return;
@@ -143,7 +148,7 @@ public class TipActivity extends AppCompatActivity {
         }
         double discount;
         try {
-            discount = Double.parseDouble(discountStr);
+            discount = Double.parseDouble(discountStr.replace(',', '.'));
             if (!TipCalculator.isValidPercent(discount)) {
                 showInvalidState(etDiscount, getString(R.string.tip_error_discount_range));
                 return;
@@ -160,7 +165,7 @@ public class TipActivity extends AppCompatActivity {
         }
         double tip;
         try {
-            tip = Double.parseDouble(tipStr);
+            tip = Double.parseDouble(tipStr.replace(',', '.'));
             if (!TipCalculator.isValidPercent(tip)) {
                 showInvalidState(etTip, getString(R.string.tip_error_tip_range));
                 return;
@@ -184,6 +189,11 @@ public class TipActivity extends AppCompatActivity {
             }
         } catch (NumberFormatException e) {
             showInvalidState(etPeople, getString(R.string.tip_error_people_invalid));
+            return;
+        }
+
+        if (!TipCalculator.validateInputs(bill, discount, tip, people)) {
+            showInvalidState(etBill, getString(R.string.tip_error_overflow));
             return;
         }
 

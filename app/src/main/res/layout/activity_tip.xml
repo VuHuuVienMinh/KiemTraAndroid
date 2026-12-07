@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/tipRoot"
+    android:fillViewport="true"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="16dp">
@@ -30,7 +32,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="@string/tip_hint_bill"
-            android:inputType="numberDecimal"
+            android:inputType="numberDecimal|numberSigned"
+            android:digits="0123456789.,-+"
             android:importantForAutofill="no"
             android:layout_marginBottom="10dp" />
 
@@ -47,7 +50,8 @@
             android:layout_height="wrap_content"
             android:text="@string/tip_default_zero"
             android:hint="@string/tip_hint_percent"
-            android:inputType="numberDecimal"
+            android:inputType="numberDecimal|numberSigned"
+            android:digits="0123456789.,-+"
             android:importantForAutofill="no"
             android:layout_marginBottom="10dp" />
 
@@ -64,7 +68,8 @@
             android:layout_height="wrap_content"
             android:text="@string/tip_default_tip"
             android:hint="@string/tip_hint_percent"
-            android:inputType="numberDecimal"
+            android:inputType="numberDecimal|numberSigned"
+            android:digits="0123456789.,-+"
             android:importantForAutofill="no"
             android:layout_marginBottom="10dp" />
 
@@ -81,7 +86,8 @@
             android:layout_height="wrap_content"
             android:text="@string/tip_default_people"
             android:hint="@string/tip_hint_people"
-            android:inputType="number"
+            android:inputType="numberDecimal|numberSigned"
+            android:digits="0123456789.,-+"
             android:importantForAutofill="no"
             android:layout_marginBottom="8dp" />
 
@@ -90,7 +96,7 @@
             android:id="@+id/tvError"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textColor="#D32F2F"
+            android:textColor="?attr/colorError"
             android:textStyle="bold"
             android:visibility="gone"
             android:layout_marginBottom="10dp" />
@@ -100,7 +106,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:stretchColumns="1"
-            android:background="#F1F5F9"
+            android:shrinkColumns="0,1"
+            android:background="?attr/colorSurfaceContainer"
             android:padding="12dp"
             android:layout_marginBottom="16dp">
 
@@ -159,7 +166,7 @@
                     android:text="@string/tip_default_money"
                     android:textSize="17sp"
                     android:textStyle="bold"
-                    android:textColor="#1E3A8A"
+                    android:textColor="?attr/colorPrimary"
                     android:gravity="end" />
             </TableRow>
 
@@ -175,7 +182,7 @@
                     android:text="@string/tip_default_money"
                     android:textSize="17sp"
                     android:textStyle="bold"
-                    android:textColor="#15803D"
+                    android:textColor="?attr/colorPrimary"
                     android:gravity="end" />
             </TableRow>
         </TableLayout>

@@ -31,7 +31,9 @@ public class MortgageActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        androidx.activity.EdgeToEdge.enable(this);
         setContentView(R.layout.activity_mortgage);
+        ScreenInsets.apply(findViewById(R.id.mainMortgage));
         setTitle("Vay thế chấp (Mortgage)");
 
         bindViews();
@@ -103,7 +105,7 @@ public class MortgageActivity extends AppCompatActivity {
     }
 
     /**
-     * Đặt lại các giá trị về mặc định: $100,000, 3.5% lãi suất, 15 năm.
+     * Đặt lại các giá trị về mặc định: $100,000, 3.5% lãi suất, 30 năm.
      */
     private void resetToDefault() {
         Mortgage defaultMortgage = new Mortgage();

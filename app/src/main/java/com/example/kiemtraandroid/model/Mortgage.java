@@ -20,9 +20,12 @@ public class Mortgage {
     }
 
     public Mortgage(double principal, double annualInterestRate, int years) {
-        setPrincipal(principal);
-        setAnnualInterestRate(annualInterestRate);
-        setYears(years);
+        if (!validateInputs(principal, annualInterestRate, years)) {
+            throw new IllegalArgumentException("Invalid mortgage inputs or non-finite result");
+        }
+        this.principal = principal;
+        this.annualInterestRate = annualInterestRate;
+        this.years = years;
     }
 
     // --- Validation static methods ---
@@ -38,51 +41,35 @@ public class Mortgage {
         return years >= 1 && years <= 50;
     }
 
-    // --- Business Calculations ---
+    public static boolean validateInputs(double principal, double rate, int years) {
+        return isValidPrincipal(principal) && isValidInterestRate(rate) && isValidYears(years)
+                && Double.isFinite(monthlyPayment(principal, rate, years) * (12 * years));
+    }
 
-    /**
-     * Tính tiền trả hằng tháng (M).
-     * Gọi y là số năm; N = 12 * y là số tháng; r = a / 1200 là lãi suất tháng.
-     * Nếu r > 0: M = P * r / [1 - (1 + r)^(-N)]
-     * Nếu r = 0: M = P / N
-     */
+    public boolean isValid() { return validateInputs(principal, annualInterestRate, years); }
+
+    // Stable for rates close to zero: 1 - (1 + r)^(-N) = -expm1(-N*log1p(r)).
+    private static double monthlyPayment(double principal, double annualRate, int years) {
+        int n = 12 * years;
+        double r = annualRate / 1200.0;
+        if (r == 0.0) return principal / n;
+        double denominator = -Math.expm1(-n * Math.log1p(r));
+        if (denominator == 0.0) return principal / n;
+        return principal * (r / denominator);
+    }
+
     public double calculateMonthlyPayment() {
-        if (!isValidPrincipal(principal) || !isValidYears(years)) {
-            return 0.0;
-        }
-        int totalMonths = years * 12;
-        if (totalMonths <= 0) {
-            return 0.0;
-        }
-
-        if (annualInterestRate <= 0.0) {
-            return principal / totalMonths;
-        }
-
-        double monthlyRate = annualInterestRate / 1200.0; // r = a / 1200
-        return (principal * monthlyRate) / (1.0 - Math.pow(1.0 + monthlyRate, -totalMonths));
+        return monthlyPayment(principal, annualInterestRate, years);
     }
-
-    /**
-     * Tổng số tiền phải trả A = M * N.
-     */
     public double calculateTotalPayment() {
-        int totalMonths = years * 12;
-        return calculateMonthlyPayment() * totalMonths;
+        return annualInterestRate / 1200.0 == 0.0 ? principal : calculateMonthlyPayment() * (12 * years);
     }
-
-    /**
-     * Tổng tiền lãi I = A - P.
-     * Nếu r = 0: I = 0.
-     */
     public double calculateTotalInterest() {
-        if (annualInterestRate <= 0.0) {
-            return 0.0;
-        }
-        double totalPayment = calculateTotalPayment();
-        double interest = totalPayment - principal;
-        return interest < 0 ? 0.0 : interest;
+        return Math.max(0.0, calculateTotalPayment() - principal);
     }
+    public double getMonthlyPayment() { return calculateMonthlyPayment(); }
+    public double getTotalPayment() { return calculateTotalPayment(); }
+    public double getTotalInterest() { return calculateTotalInterest(); }
 
     // --- Formatter Helpers ---
     public String formatCurrency(double amount) {
@@ -108,9 +95,7 @@ public class Mortgage {
     }
 
     public String getFormattedInterestRate() {
-        DecimalFormatSymbols symbols = new DecimalFormatSymbols(Locale.US);
-        DecimalFormat formatter = new DecimalFormat("0.##", symbols);
-        return formatter.format(annualInterestRate) + "%";
+        return java.math.BigDecimal.valueOf(annualInterestRate).stripTrailingZeros().toPlainString() + "%";
     }
 
     // --- Getters & Setters ---
@@ -119,7 +104,7 @@ public class Mortgage {
     }
 
     public void setPrincipal(double principal) {
-        if (isValidPrincipal(principal)) {
+        if (validateInputs(principal, annualInterestRate, years)) {
             this.principal = principal;
         }
     }
@@ -129,7 +114,7 @@ public class Mortgage {
     }
 
     public void setAnnualInterestRate(double annualInterestRate) {
-        if (isValidInterestRate(annualInterestRate)) {
+        if (validateInputs(principal, annualInterestRate, years)) {
             this.annualInterestRate = annualInterestRate;
         }
     }
@@ -139,7 +124,7 @@ public class Mortgage {
     }
 
     public void setYears(int years) {
-        if (isValidYears(years)) {
+        if (validateInputs(principal, annualInterestRate, years)) {
             this.years = years;
         }
     }

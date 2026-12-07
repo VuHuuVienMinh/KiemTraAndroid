@@ -21,12 +21,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".TipActivity" />
+        <activity android:name=".TipActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".CaroActivity"
-            android:exported="true" />
-        <activity android:name=".MortgageActivity" />
-        <activity android:name=".MortgageInputActivity" />
+            android:exported="false" />
+        <activity android:name=".MortgageActivity" android:exported="false" />
+        <activity android:name=".MortgageInputActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

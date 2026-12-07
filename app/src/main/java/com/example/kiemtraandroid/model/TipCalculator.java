@@ -32,10 +32,17 @@ public class TipCalculator {
         return people >= 1 && people <= 20;
     }
 
+    public static boolean validateInputs(double bill, double discount, double tip, int people) {
+        if (!isValidBill(bill) || !isValidPercent(discount)
+                || !isValidPercent(tip) || !isValidPeople(people)) return false;
+        double subtotal = bill - bill * (discount / 100.0);
+        return Double.isFinite(subtotal + subtotal * (tip / 100.0));
+    }
+
     // Các hàm tính toán nghiệp vụ (không làm tròn trung gian)
     /** Tiền giảm G = B * d / 100 */
     public double calculateDiscount() {
-        return billAmount * discountPercent / 100.0;
+        return billAmount * (discountPercent / 100.0);
     }
 
     /** Tiền sau giảm S = B - G */
@@ -45,7 +52,7 @@ public class TipCalculator {
 
     /** Tiền tip T = S * t / 100 */
     public double calculateTip() {
-        return calculateSubtotalAfterDiscount() * tipPercent / 100.0;
+        return calculateSubtotalAfterDiscount() * (tipPercent / 100.0);
     }
 
     /** Tổng thanh toán H = S + T */
