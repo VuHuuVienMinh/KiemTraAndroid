@@ -30,7 +30,7 @@ public class TipActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_tip);
-        setTitle("TipCalculator");
+        setTitle(R.string.tip_activity_title);
 
         calculator = new TipCalculator();
 
@@ -40,7 +40,11 @@ public class TipActivity extends AppCompatActivity {
 
         bindViews();
         setupListeners();
-        resetForm();
+        if (savedInstanceState == null) {
+            resetForm();
+        } else {
+            recalculateAndRender();
+        }
     }
 
     private void bindViews() {
@@ -93,10 +97,10 @@ public class TipActivity extends AppCompatActivity {
         etTip.setError(null);
         etPeople.setError(null);
 
-        etBill.setText("0");
-        etDiscount.setText("0");
-        etTip.setText("10");
-        etPeople.setText("1");
+        etBill.setText(R.string.tip_default_zero);
+        etDiscount.setText(R.string.tip_default_zero);
+        etTip.setText(R.string.tip_default_tip);
+        etPeople.setText(R.string.tip_default_people);
 
         tvError.setVisibility(View.GONE);
         renderResults();
@@ -117,69 +121,69 @@ public class TipActivity extends AppCompatActivity {
 
         // 1. Kiểm tra tiền hóa đơn B
         if (billStr.isEmpty()) {
-            showInvalidState(etBill, "Vui lòng nhập tiền hóa đơn B.");
+            showInvalidState(etBill, getString(R.string.tip_error_bill_empty));
             return;
         }
         double bill;
         try {
             bill = Double.parseDouble(billStr);
             if (!TipCalculator.isValidBill(bill)) {
-                showInvalidState(etBill, "Tiền hóa đơn B phải là số thực ≥ 0.");
+                showInvalidState(etBill, getString(R.string.tip_error_bill_range));
                 return;
             }
         } catch (NumberFormatException e) {
-            showInvalidState(etBill, "Tiền hóa đơn B không hợp lệ.");
+            showInvalidState(etBill, getString(R.string.tip_error_bill_invalid));
             return;
         }
 
         // 2. Kiểm tra giảm giá d (%)
         if (discountStr.isEmpty()) {
-            showInvalidState(etDiscount, "Vui lòng nhập tỷ lệ giảm giá d (%).");
+            showInvalidState(etDiscount, getString(R.string.tip_error_discount_empty));
             return;
         }
         double discount;
         try {
             discount = Double.parseDouble(discountStr);
             if (!TipCalculator.isValidPercent(discount)) {
-                showInvalidState(etDiscount, "Giảm giá d phải nằm trong khoảng 0 đến 100%.");
+                showInvalidState(etDiscount, getString(R.string.tip_error_discount_range));
                 return;
             }
         } catch (NumberFormatException e) {
-            showInvalidState(etDiscount, "Giảm giá d không hợp lệ.");
+            showInvalidState(etDiscount, getString(R.string.tip_error_discount_invalid));
             return;
         }
 
         // 3. Kiểm tra tiền tip t (%)
         if (tipStr.isEmpty()) {
-            showInvalidState(etTip, "Vui lòng nhập tỷ lệ tip t (%).");
+            showInvalidState(etTip, getString(R.string.tip_error_tip_empty));
             return;
         }
         double tip;
         try {
             tip = Double.parseDouble(tipStr);
             if (!TipCalculator.isValidPercent(tip)) {
-                showInvalidState(etTip, "Tiền tip t phải nằm trong khoảng 0 đến 100%.");
+                showInvalidState(etTip, getString(R.string.tip_error_tip_range));
                 return;
             }
         } catch (NumberFormatException e) {
-            showInvalidState(etTip, "Tiền tip t không hợp lệ.");
+            showInvalidState(etTip, getString(R.string.tip_error_tip_invalid));
             return;
         }
 
         // 4. Kiểm tra số người k (số nguyên 1..20)
         if (peopleStr.isEmpty()) {
-            showInvalidState(etPeople, "Vui lòng nhập số người k.");
+            showInvalidState(etPeople, getString(R.string.tip_error_people_empty));
             return;
         }
         int people;
         try {
             people = Integer.parseInt(peopleStr);
             if (!TipCalculator.isValidPeople(people)) {
-                showInvalidState(etPeople, "Số người k phải là số nguyên từ 1 đến 20.");
+                showInvalidState(etPeople, getString(R.string.tip_error_people_range));
                 return;
             }
         } catch (NumberFormatException e) {
-            showInvalidState(etPeople, "Số người k phải là số nguyên (1 - 20).");
+            showInvalidState(etPeople, getString(R.string.tip_error_people_invalid));
             return;
         }
 
@@ -204,13 +208,13 @@ public class TipActivity extends AppCompatActivity {
     /** Báo lỗi và xóa kết quả cũ (đặt về "---") để tránh hiểu nhầm */
     private void showInvalidState(EditText targetField, String message) {
         targetField.setError(message);
-        tvError.setText("Lỗi: " + message);
+        tvError.setText(getString(R.string.tip_error_prefix, message));
         tvError.setVisibility(View.VISIBLE);
 
-        tvDiscountAmount.setText("---");
-        tvSubtotal.setText("---");
-        tvTipAmount.setText("---");
-        tvTotal.setText("---");
-        tvPerPerson.setText("---");
+        tvDiscountAmount.setText(R.string.tip_placeholder_invalid);
+        tvSubtotal.setText(R.string.tip_placeholder_invalid);
+        tvTipAmount.setText(R.string.tip_placeholder_invalid);
+        tvTotal.setText(R.string.tip_placeholder_invalid);
+        tvPerPerson.setText(R.string.tip_placeholder_invalid);
     }
 }

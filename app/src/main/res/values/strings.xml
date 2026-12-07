@@ -4,4 +4,39 @@
     <string name="caro_status_turn_x">Lượt chơi: X</string>
     <string name="caro_new_game">Ván mới</string>
     <string name="caro_exit">Thoát</string>
+
+    <!-- TipCalculator -->
+    <string name="tip_activity_title">TipCalculator</string>
+    <string name="tip_header">TÍNH TIỀN TIP &amp; CHIA HÓA ĐƠN</string>
+    <string name="tip_label_bill">Tiền hóa đơn B (≥ 0):</string>
+    <string name="tip_hint_bill">Nhập tiền hóa đơn (VD: 1000000)</string>
+    <string name="tip_label_discount">Giảm giá d (0 - 100%, mặc định 0):</string>
+    <string name="tip_label_tip">Tiền tip t (0 - 100%, mặc định 10):</string>
+    <string name="tip_hint_percent">0 - 100</string>
+    <string name="tip_label_people">Số người chia k (1 - 20, mặc định 1):</string>
+    <string name="tip_hint_people">1 - 20</string>
+    <string name="tip_default_zero">0</string>
+    <string name="tip_default_tip">10</string>
+    <string name="tip_default_people">1</string>
+    <string name="tip_default_money">0.00</string>
+    <string name="tip_placeholder_invalid">---</string>
+    <string name="tip_result_discount">Tiền giảm giá (G):</string>
+    <string name="tip_result_subtotal">Tiền sau giảm giá (S):</string>
+    <string name="tip_result_tip">Tiền tip (T):</string>
+    <string name="tip_result_total">Tổng thanh toán (H):</string>
+    <string name="tip_result_per_person">Tiền mỗi người (C):</string>
+    <string name="tip_btn_reset">Đặt lại</string>
+    <string name="tip_error_prefix">Lỗi: %1$s</string>
+    <string name="tip_error_bill_empty">Vui lòng nhập tiền hóa đơn B.</string>
+    <string name="tip_error_bill_range">Tiền hóa đơn B phải là số thực ≥ 0.</string>
+    <string name="tip_error_bill_invalid">Tiền hóa đơn B không hợp lệ.</string>
+    <string name="tip_error_discount_empty">Vui lòng nhập tỷ lệ giảm giá d (%).</string>
+    <string name="tip_error_discount_range">Giảm giá d phải nằm trong khoảng 0 đến 100%.</string>
+    <string name="tip_error_discount_invalid">Giảm giá d không hợp lệ.</string>
+    <string name="tip_error_tip_empty">Vui lòng nhập tỷ lệ tip t (%).</string>
+    <string name="tip_error_tip_range">Tiền tip t phải nằm trong khoảng 0 đến 100%.</string>
+    <string name="tip_error_tip_invalid">Tiền tip t không hợp lệ.</string>
+    <string name="tip_error_people_empty">Vui lòng nhập số người k.</string>
+    <string name="tip_error_people_range">Số người k phải là số nguyên từ 1 đến 20.</string>
+    <string name="tip_error_people_invalid">Số người k phải là số nguyên (1 - 20).</string>
 </resources>
