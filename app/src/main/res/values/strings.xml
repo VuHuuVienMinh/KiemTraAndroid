@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">KiemTraAndroid</string>
+    <string name="caro_title">CỜ CARO 10x10</string>
+    <string name="caro_status_turn_x">Lượt chơi: X</string>
+    <string name="caro_new_game">Ván mới</string>
+    <string name="caro_exit">Thoát</string>
 </resources>

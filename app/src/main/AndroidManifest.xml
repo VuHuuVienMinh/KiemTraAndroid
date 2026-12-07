@@ -22,7 +22,9 @@
             </intent-filter>
         </activity>
         <activity android:name=".TipActivity" />
-        <activity android:name=".CaroActivity" />
+        <activity
+            android:name=".CaroActivity"
+            android:exported="true" />
         <activity android:name=".MortgageActivity" />
         <activity android:name=".MortgageInputActivity" />
     </application>
