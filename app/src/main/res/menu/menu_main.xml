@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_tip"
+        android:title="TipCalculator"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_caro"
+        android:title="Caro"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/action_mortgage"
+        android:title="Mortgage"
+        app:showAsAction="never" />
+</menu>
